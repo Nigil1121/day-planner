@@ -1,0 +1,1 @@
+{"description":"A calm, private, open-source day planner for tasks, habits, goals, and journal notes.","license":"MIT","name":"open-source-day-planner","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test"},"type":"module","version":"1.0.0"}

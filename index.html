@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A calm, private, open-source day planner for tasks, habits, goals, and journal notes."
+    />
+    <title>Day Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Open source · Private by default</p>
+        <h1>Day Planner</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="exportButton" type="button">Export</button>
+        <label class="button-like" for="importInput">Import</label>
+        <input id="importInput" type="file" accept="application/json" hidden />
+        <button id="themeButton" type="button" aria-label="Toggle colour theme">Theme</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero card">
+        <div>
+          <p id="todayLabel" class="eyebrow"></p>
+          <h2 id="greeting">Plan today, calmly.</h2>
+          <p id="summary" class="muted"></p>
+        </div>
+        <div class="date-controls" aria-label="Choose a day">
+          <button id="previousDay" type="button" aria-label="Previous day">←</button>
+          <input id="datePicker" type="date" aria-label="Planner date" />
+          <button id="nextDay" type="button" aria-label="Next day">→</button>
+          <button id="todayButton" type="button">Today</button>
+        </div>
+      </section>
+
+      <section class="card week-card" aria-labelledby="weekHeading">
+        <div class="section-heading">
+          <h2 id="weekHeading">This week</h2>
+          <span class="muted">Tap a day to open it</span>
+        </div>
+        <div id="weekView" class="week-view"></div>
+      </section>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="tasksHeading">
+          <div class="section-heading">
+            <h2 id="tasksHeading">Tasks</h2>
+            <button id="moveUnfinished" type="button">Move unfinished to tomorrow</button>
+          </div>
+          <form id="taskForm" class="inline-form">
+            <label class="sr-only" for="taskInput">New task</label>
+            <input id="taskInput" maxlength="160" placeholder="Add a task…" autocomplete="off" required />
+            <button type="submit">Add</button>
+          </form>
+          <ul id="taskList" class="item-list"></ul>
+          <p id="emptyTasks" class="empty">No tasks for this day yet.</p>
+        </section>
+
+        <section class="card" aria-labelledby="habitsHeading">
+          <div class="section-heading">
+            <h2 id="habitsHeading">Habits</h2>
+            <span class="muted">Streaks update daily</span>
+          </div>
+          <form id="habitForm" class="inline-form">
+            <label class="sr-only" for="habitInput">New habit</label>
+            <input id="habitInput" maxlength="80" placeholder="Add a habit…" autocomplete="off" required />
+            <button type="submit">Add</button>
+          </form>
+          <ul id="habitList" class="item-list"></ul>
+          <p id="emptyHabits" class="empty">Add your first habit above.</p>
+        </section>
+
+        <section class="card" aria-labelledby="goalsHeading">
+          <div class="section-heading">
+            <h2 id="goalsHeading">Goals</h2>
+            <span class="muted">Small steps count</span>
+          </div>
+          <form id="goalForm" class="goal-form">
+            <label class="sr-only" for="goalInput">Goal name</label>
+            <input id="goalInput" maxlength="100" placeholder="Goal, e.g. Workouts this month" required />
+            <label class="sr-only" for="goalTarget">Goal target</label>
+            <input id="goalTarget" type="number" min="1" max="100000" value="10" required />
+            <button type="submit">Add</button>
+          </form>
+          <ul id="goalList" class="item-list"></ul>
+          <p id="emptyGoals" class="empty">No goals yet.</p>
+        </section>
+
+        <section class="card" aria-labelledby="journalHeading">
+          <div class="section-heading">
+            <h2 id="journalHeading">Journal</h2>
+            <span id="journalStatus" class="muted">Saved on this device</span>
+          </div>
+          <label class="sr-only" for="journalInput">Journal note for the selected day</label>
+          <textarea
+            id="journalInput"
+            rows="9"
+            maxlength="10000"
+            placeholder="What mattered today? What should tomorrow remember?"
+          ></textarea>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>Your planner data stays in your browser unless you export it.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
